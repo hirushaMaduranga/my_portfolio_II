@@ -1,0 +1,732 @@
+/* ============================================
+   Annotated style.css - every major part commented
+   Added descriptive comments for attributes/classes
+   to explain what each selector/property does
+   and to help map to assignment requirements.
+   ============================================ */
+
+/* ============================================
+   0. Import fonts (requirement #1)
+   - Loads Google fonts (Inter for body and Playfair Display for headings).
+   - Using @import is simple but can be slower than <link> in HTML.
+   ============================================ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap");
+
+/* ============================================
+   0.1 Prevent horizontal scroll & global media safety
+   - Ensures no horizontal overflow and safe tap highlight removal on mobile.
+   - Setting width:100% avoids unexpected overflow on some browsers.
+   ============================================ */
+/* Targets root html and body to prevent horizontal scroll */
+html, body {
+  overflow-x: hidden; /* prevents horizontal scrollbars if content overflows */
+  width: 100%; /* ensure layout width doesn't exceed viewport */
+  -webkit-tap-highlight-color: transparent; /* removes tap highlight color on mobile */
+}
+
+/* Make media elements responsive to avoid overflow
+   - Keeps images/videos/iframes scalable and removes inline gaps */
+img, picture, video, iframe, svg {
+  max-width: 100%; /* scale down to container width */
+  height: auto;    /* preserve aspect ratio */
+  display: block;  /* remove inline whitespace gaps */
+}
+
+/* Break long words to avoid overflow from unbroken text
+   - Useful for long URLs or long strings that could overflow */
+* {
+  word-wrap: break-word;  /* legacy compatibility */
+  word-break: break-word; /* modern property to force breaks */
+}
+
+/* Allow grid/flex children to shrink (prevents overflow)
+   - Targets frequently used container children to ensure they can shrink */
+.hero-content,
+.container-with-sidebar,
+.projects-grid,
+.about-content,
+.skills-content,
+.contact-content,
+.nav-container,
+.nav-menu {
+  min-width: 0; /* allows flex/grid items to shrink inside containers */
+}
+
+/* ============================================
+   1. CSS VARIABLES - Blue-only palette
+   - Centralized values for colors, radii, shadows, timing, etc.
+   - Use var(--variable-name) to reference.
+   ============================================ */
+:root {
+  /* Primary Blues (used site-wide for accents and CTA) */
+  --primary-color: #2563eb;    /* vivid blue - main accent */
+  --primary-dark: #1e40af;     /* darker blue for contrast */
+  --primary-light: #e6f7ff;    /* very light blue background */
+
+  /* Accent Blues for gradients and highlights */
+  --accent-color: #60a5fa;
+  --accent-2: #93c5fd;
+
+  /* Text & neutral colors */
+  --text-dark: #0b1220;
+  --text-light: #6b7280;
+  --bg-white: #ffffff;
+  --bg-light: #f8fbff;
+
+  /* Navigation & Footer */
+  --nav-bg: #0f1724;
+  --nav-text: #ffffff;
+
+  /* Overlays & semi-transparent examples (requirement #2: semi-transparent) */
+  --overlay-color: rgba(37, 99, 235, 0.9); /* semi-transparent overlay color */
+  --glass: rgba(37, 99, 235, 0.08);       /* glassy tint */
+
+  /* Shadows (requirement #3) */
+  --shadow-color: rgba(2, 6, 23, 0.08);
+  --shadow-dark: rgba(2, 6, 23, 0.18);
+
+  /* Layout tokens */
+  --radius: 12px; /* rounded corners token (requirement #15) */
+  --max-width: 1200px;
+  --ease: 300ms cubic-bezier(.2,.9,.3,1); /* easing for transitions */
+}
+
+/* ============================================
+   2. Base reset
+   - Standard reset for box-sizing and default body settings.
+   - Improves cross-browser consistency and ensures predictable sizing.
+   ============================================ */
+/* Global reset for box model, and remove default margins/padding */
+* { box-sizing: border-box; margin: 0; padding: 0; } /* consistent box model */
+html { scroll-behavior: smooth; } /* smooth scrolling for anchors */
+
+/* Body baseline - font, color, background, and smoothing */
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; /* primary body font */
+  color: var(--text-dark);            /* default text color */
+  background-color: var(--bg-white); /* page background */
+  line-height: 1.6;                   /* comfortable line height */
+  -webkit-font-smoothing: antialiased; /* text rendering improvements */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessibility: keep keyboard focus visible
+   - :focus-visible shows outline only when using keyboard (not mouse). */
+:focus-visible {
+  outline: 3px solid rgba(37,99,235,0.18); /* visible ring for keyboard users */
+  outline-offset: 2px;
+}
+
+/* Headings: use Playfair Display for decorative headings,
+   tightened line-height for large headings */
+h1, h2, h3, h4 {
+  font-family: "Playfair Display", serif; /* heading font */
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+/* ============================================
+   3. Navigation
+   - Sticky/fixed navbar with logo and menu; hover effects and mobile hamburger.
+   - Uses transitions and pseudo-element for underline animation.
+   ============================================ */
+
+/* .navbar - main navigation container
+   DESCRIPTION: Primary site navigation bar (fixed at top). */
+.navbar {
+  background-color: var(--nav-bg);                     /* nav background color */
+  color: var(--nav-text);                              /* nav text color */
+  position: sticky;                                    /* keeps nav visible on scroll (later changed to fixed for JS toggling) */
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px var(--shadow-dark);            /* subtle drop shadow (requirement #3) */
+  transition: box-shadow .3s ease, background-color .3s ease; /* smooth visual changes (requirement #18) */
+}
+
+/* .nav-container - constrains nav content and applies horizontal padding */
+.nav-container {
+  max-width: var(--max-width); /* limits width */
+  margin: 0 auto;              /* center container */
+  padding: 1rem 2rem;          /* spacing inside nav */
+  display: flex;               /* flex to position logo + menu */
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* .nav-logo a - logo link styling
+   DESCRIPTION: clickable brand/logo in nav */
+.nav-logo a {
+  color: var(--nav-text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+  transition: transform .3s ease; /* subtle scale on hover (requirement #17 transform & #18 transition) */
+}
+.nav-logo a:hover { transform: scale(1.05); } /* hover transform effect (requirement #4 text effects + #17) */
+
+/* Desktop nav menu layout */
+.nav-menu { display: flex; gap: 1.5rem; } /* horizontal list of links */
+.nav-link {
+  color: var(--nav-text);
+  text-decoration: none;
+  font-weight: 500;
+  padding: .5rem .9rem;
+  border-radius: 8px; /* rounded corners (requirement #15) */
+  transition: all .25s var(--ease); /* smooth hover transitions */
+  position: relative; /* needed for ::after underline pseudo-element (requirement #6) */
+}
+.nav-link:hover { background-color: rgba(255,255,255,0.04); color: var(--primary-color); }
+
+/* Underline that grows on hover using pseudo-element (generated content)
+   - ::after creates decorative underline (requirement #6 pseudo-elements) */
+.nav-link::after {
+  content: ""; /* generated content for decorative underline */
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 0; /* starts closed and expands on hover (requires transitions) */
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); /* gradient (requirement #16) */
+  transform: translateX(-50%);
+  transition: width .25s ease; /* transition for animation (requirement #18) */
+}
+.nav-link:hover::after { width: 70%; } /* visible underline on hover */
+
+/* Active link highlight using more specific selector
+   - demonstrates specificity consideration (requirement #20) */
+.nav-menu > .nav-link.active {
+  background: rgba(255,255,255,0.06); /* active page highlight */
+}
+
+/* .hamburger - mobile toggle button, hidden on desktop
+   DESCRIPTION: reveals mobile menu when clicked */
+.hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; background: transparent; border: none; }
+.hamburger .bar {
+  width: 25px; height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); /* gradient bar */
+  border-radius: 2px;
+  transition: all .25s var(--ease);
+}
+
+/* ============================================
+   4. Hero (light blue background)
+   - Large hero with two-column grid; includes animated heading and profile image.
+   ============================================ */
+
+/* .hero - large top section with background tint */
+.hero {
+  background-color: var(--primary-light); /* soft blue background */
+  min-height: 600px; /* Tall hero for impact */
+  display: flex;
+  align-items: center;
+  padding: 4rem 2rem;
+  overflow: hidden; /* hide overflow from transforms/animations */
+}
+
+/* .hero-content - two-column layout for hero text + image */
+.hero-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two columns: text + image (structural selector use - requirement #9) */
+  gap: 3rem;
+  align-items: center;
+}
+
+/* hero animation definition (requirement #19 animations) */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* .hero-title - main heading with animation (requirement #19) */
+.hero-title {
+  font-size: 3.2rem;
+  margin-bottom: 1rem;
+  animation: fadeInUp .9s var(--ease); /* animates into view */
+}
+
+/* .highlight - small helper class to colorize text */
+.highlight { color: var(--primary-color); text-shadow: 2px 2px 6px rgba(2,6,23,0.03); } /* text effect (requirement #4) */
+
+.hero-subtitle { font-size: 1.25rem; font-weight: 400; margin-bottom: 1.25rem; color: var(--text-dark); }
+
+/* Buttons (transitions & transforms) - consistent button styles and hover
+   - Demonstrates transforms, transitions, rounded corners, shadows. */
+.btn {
+  padding: .85rem 1.8rem;               /* spacing */
+  border-radius: 8px;                   /* rounded corners (requirement #15) */
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease); /* transitions (requirement #18) */
+  display: inline-block;
+  cursor: pointer;
+  border: 2px solid transparent;        /* border example (requirement #14) */
+}
+.btn-primary {
+  background-color: #fff;
+  color: var(--primary-color);
+  box-shadow: 0 4px 6px var(--shadow-color); /* shadows (requirement #3) */
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 20px var(--shadow-dark); background: linear-gradient(135deg,#f0fbff,#e6f7ff); }
+.btn-outline { background: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); }
+.btn-outline:hover { background: var(--primary-color); color: #fff; transform: translateY(-2px); }
+.btn-secondary { background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); color: #fff; }
+.btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(37,99,235,0.2); }
+
+/* Profile image with pseudo-element (generated content requirement #6)
+   - Circular photo with gradient ring on hover using ::before pseudo-element. */
+.profile-image {
+  width: 350px; height: 350px;
+  border-radius: 50%; overflow: hidden; /* rounded corners (circle) requirement #15 */
+  border: 5px solid #fff;               /* border example (requirement #14) */
+  box-shadow: 0 10px 30px rgba(2,6,23,0.25); /* shadow (requirement #3) */
+  transition: transform .45s var(--ease); /* transition for hover transform (req #18) */
+  position: relative;                    /* needed for pseudo-element layering */
+}
+.profile-image::before {
+  content: ""; /* generated decorative ring (requirement #6) */
+  position: absolute; inset: -5px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); /* gradient (requirement #16) */
+  z-index: 0; opacity: 0; transition: opacity .25s var(--ease);
+}
+.profile-image:hover::before { opacity: .35; } /* reveal gradient ring on hover (req #17 transform + animation) */
+.profile-image:hover { transform: scale(1.05) rotate(5deg); } /* playful transform (requirement #17) */
+.profile-image img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+
+/* ============================================
+   5. Main section & sidebar
+   - Two-column layout: main content and a sidebar for widgets and social links.
+   ============================================ */
+
+/* Container for main content and sidebar (structural selector usage - requirement #9) */
+.main-section { padding: 4rem 2rem; background-color: var(--bg-white); }
+
+/* Grid layout with 2fr (main) and 1fr (sidebar) */
+.container-with-sidebar {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;                       /* grid for responsive two-column layout */
+  grid-template-columns: 2fr 1fr;      /* main content wider than sidebar */
+  gap: 3rem;
+}
+
+/* Main content styling */
+.main-content { padding-right: 2rem; }
+.main-content h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); /* gradient heading (requirement #16) */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.main-content p { margin-bottom: 1.25rem; color: var(--text-light); line-height: 1.8; }
+
+/* Featured work card with left border accent and subtle shadow */
+.featured-work {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f0fbff 0%, #e6f7ff 100%); /* subtle background gradient */
+  border-radius: 12px; /* rounded corners */
+  border-left: 4px solid var(--primary-color); /* border example (req #14) */
+  box-shadow: 0 4px 8px var(--shadow-color);
+}
+.featured-work h3 { margin-bottom: 1rem; color: var(--primary-color); }
+
+/* Sidebar styles - cards, social links and widgets */
+.sidebar {
+  background: linear-gradient(135deg, var(--bg-light) 0%, #f0fbff 100%);
+  padding: 1.75rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px var(--shadow-color);
+  border-top: 3px solid var(--accent-color); /* accent border */
+}
+.sidebar h3 { margin-bottom: 1rem; font-size: 1.15rem; color: var(--primary-color); }
+
+/* Social links list: vertical, with different color themes set by nth-child (requirement #11 nth pseudo-class) */
+.social-links { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.25rem; }
+.social-link {
+  display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem;
+  background-color: #fff; border-radius: 8px; color: var(--text-dark);
+  text-decoration: none; transition: all .25s var(--ease); border: 1px solid #e6eef6;
+}
+.social-link:hover { transform: translateX(6px); box-shadow: 0 6px 18px var(--shadow-color); border-color: var(--primary-color); }
+
+/* Example nth-child styling to give each social link a slightly different theme
+   - Demonstrates the nth-child selector (requirement #11) */
+.social-links > a:nth-child(1) { border-left: 4px solid #1da1f2; } /* twitter-style accent */
+.social-links > a:nth-child(2) { border-left: 4px solid #2867B2; } /* linkedin-style accent */
+
+/* Social icons sizing */
+.social-icon { font-size: 1.4rem; }
+
+/* Sidebar widgets are boxed cards */
+.sidebar-widget {
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  background-color: #fff;
+  border-radius: 8px;
+  border-top: 3px solid var(--accent-color);
+  box-shadow: 0 2px 6px var(--shadow-color);
+}
+.sidebar-widget h4 {
+  margin-bottom: .75rem;
+  font-size: 1rem;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Child combinator example (requirement #8)
+   - Targets only direct li children of .stats-list */
+.stats-list > li { padding: .5rem 0; border-bottom: 1px solid #e6eef6; list-style: none; }
+.stats-list li:not(:last-child) { margin-bottom: .5rem; } /* negation pseudo-class (requirement #10) used to exclude last child */
+.stats-list li::before { content: "✓ "; color: var(--primary-color); font-weight: 700; margin-right: .4rem; }
+
+/* ============================================
+   6. About page
+   - Page title styles, timeline and stats; uses pseudo-elements for decorative accent.
+   ============================================ */
+
+/* .about-page container */
+.about-page { padding: 4rem 2rem; }
+
+/* Utility container used across pages */
+.container { max-width: var(--max-width); margin: 0 auto; }
+
+/* Page title with decorative pseudo-element */
+.page-title {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); /* gradient effect (req #16) */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.page-title::after {
+  content: ""; /* decorative bar under title (pseudo-element requirement #6) */
+  display: block;
+  width: 80px; height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  margin: .8rem auto 0;
+  border-radius: 2px;
+}
+
+/* about layout - two-column with intro and sidebar area */
+.about-content { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+.about-intro {
+  font-size: 1.15rem;
+  font-weight: 500;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+/* Timeline vertical line and items (structural styling) */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--primary-color), var(--accent-color)); /* gradient line */
+}
+.timeline-item { position: relative; margin-bottom: 1.25rem; }
+.timeline-dot {
+  position: absolute;
+  left: -2.5rem;
+  top: 0;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border: 3px solid white;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+}
+
+/* stat cards with decorative radial highlight and animation */
+.about-stats { display: flex; flex-direction: column; gap: .9rem; }
+.stat-card {
+  position: relative;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  padding: 1.2rem; border-radius: 12px; text-align: center; color: white; box-shadow: 0 8px 16px rgba(2,6,23,0.08);
+}
+.stat-card::before {
+  content: "";
+  position: absolute; top: -50%; right: -50%; width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+  animation: pulse 3s ease-in-out infinite; /* breathing effect (requirement #19 animation) */
+}
+
+/* ============================================
+   7. Skills section
+   - Two-column grid of skill categories and interactive skill items.
+   ============================================ */
+.skills-section {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--bg-white) 0%, #f0fbff 100%);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px var(--shadow-color);
+  border-top: 4px solid var(--primary-color);
+}
+.skills-content { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.skill-category {
+  padding: 1rem; background: #fff; border-radius: 8px; border-left: 4px solid var(--accent-color); box-shadow: 0 2px 6px var(--shadow-color);
+}
+.skill-item {
+  padding: .45rem .9rem; background: linear-gradient(135deg,#f0fbff,#e6f7ff); border-radius: 20px; color: var(--primary-color); border: 1px solid #e6eef6; transition: all .2s var(--ease);
+}
+.skill-item:hover { background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); color: #fff; transform: translateY(-3px); box-shadow: 0 6px 14px rgba(37,99,235,0.12); }
+
+/* ============================================
+   8. Projects
+   - Responsive project cards with hover overlay and image zoom.
+   ============================================ */
+.projects-page { padding: 3.5rem 2rem; }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 2rem; } /* structural selector usage */
+.project-card {
+  background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px var(--shadow-color); transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  border-top: 4px solid var(--primary-color); /* border example */
+}
+.project-card:hover { transform: translateY(-10px); box-shadow: 0 12px 24px rgba(2,6,23,0.12); }
+.project-image { position: relative; height: 250px; overflow: hidden; }
+.project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); display: block; }
+.project-card:hover .project-image img { transform: scale(1.1); } /* image zoom on hover (requirement #17 transform) */
+.project-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--overlay-color), rgba(14,165,233,0.6)); /* overlay uses semi-transparent color var */
+  display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .25s var(--ease);
+}
+.project-card:hover .project-overlay { opacity: 1; } /* overlay fade-in (requirement #18 transition) */
+.project-link { padding: .75rem 1.25rem; background: #fff; color: var(--primary-color); text-decoration: none; font-weight: 600; border-radius: 8px; transform: translateY(20px); transition: transform .25s var(--ease); }
+.project-card:hover .project-link { transform: translateY(0); }
+.project-content { padding: 1rem 1.25rem; }
+.project-content h2 { font-size: 1.25rem; margin-bottom: .6rem; background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.project-content p { color: var(--text-light); margin-bottom: .9rem; line-height: 1.6; }
+.project-tech { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tech-tag { padding: .25rem .6rem; background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; border-radius: 6px; font-weight: 600; font-size: .78rem; }
+
+/* ============================================
+   9. Blog
+   - Blog post cards, blockquote styling and meta information.
+   - Ensure blog posts use <time datetime="..."> in HTML (assignment requirement).
+   ============================================ */
+.blog-section { padding: 3.5rem 2rem; background: linear-gradient(135deg, var(--bg-light) 0%, #f0fbff 100%); }
+.blog-post { background: #fff; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 4px 6px var(--shadow-color); border-left: 4px solid var(--primary-color); }
+.blog-header h2 { margin-bottom: .6rem; font-size: 1.5rem; background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.blog-meta { display: flex; gap: 1.25rem; margin-bottom: 1rem; color: var(--text-light); flex-wrap: wrap; }
+.blog-content p { margin-bottom: 1rem; color: var(--text-light); line-height: 1.7; }
+.blog-content blockquote {
+  margin: 1rem 0; padding: 1rem; background: linear-gradient(90deg, #f0fbff, #e6f7ff); border-left: 4px solid var(--primary-color); border-radius: 8px; font-style: italic; color: var(--text-dark);
+}
+.blog-content blockquote::before { content: '"'; font-size: 2.4rem; color: rgba(2,6,23,0.06); margin-right: .4rem; vertical-align: middle; }
+
+/* ============================================
+   10. Contact page & forms
+   - Contact layout, form inputs, focus rings and validation pseudo-classes.
+   - Use HTML5 form attributes for validation; CSS shows valid/invalid state (requirement #12).
+   ============================================ */
+.contact-page { padding: 3.5rem 2rem; }
+.contact-description { text-align: center; max-width: 700px; margin: 0 auto 1.5rem; color: var(--text-light); font-size: 1.05rem; line-height: 1.75; }
+.contact-content { display: grid; grid-template-columns: 1fr 2fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+
+/* contact info card */
+.contact-info {
+  background: linear-gradient(180deg, var(--bg-light) 0%, #f0fbff 100%);
+  padding: 1.25rem; border-radius: 12px; box-shadow: 0 4px 6px var(--shadow-color);
+  border-top: 4px solid var(--accent-2);
+}
+.contact-info h2 { font-size: 1.2rem; margin-bottom: 1rem; background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.contact-item { margin-bottom: .9rem; }
+.contact-item h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-light); margin-bottom: .4rem; }
+.contact-item a { color: var(--primary-color); text-decoration: none; transition: color .18s var(--ease); }
+.contact-item a:hover { color: var(--accent-color); text-decoration: underline; }
+
+/* form container card */
+.form-container {
+  background: linear-gradient(180deg, var(--bg-white) 0%, #f0fbff 100%); padding: 1.25rem; border-radius: 12px; box-shadow: 0 4px 6px var(--shadow-color); border-top: 4px solid var(--primary-color);
+}
+.form-container h2 { font-size: 1.15rem; margin-bottom: 1rem; background: linear-gradient(90deg,var(--primary-color),var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.contact-form { display: flex; flex-direction: column; gap: .9rem; }
+
+/* inputs and focus handling (attribute selectors example - requirement #5) */
+input[type="text"], input[type="email"], input[type="tel"], input[type="url"], select, textarea {
+  padding: .75rem;
+  border: 2px solid #e6eef6; /* neutral border */
+  border-radius: 8px;        /* rounded corners */
+  font-family: inherit;
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease); /* transitions for focus/validation */
+  background: #fff;
+}
+
+/* Focus style uses focus pseudo-class (user action pseudo-class - requirement #7) */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-color); /* visual focus ring color */
+  box-shadow: 0 0 0 6px rgba(37,99,235,0.06); /* subtle focus halo */
+}
+
+/* validity pseudo classes (requirement #12)
+   - :invalid and :valid used to reflect validation state visually.
+   - Excludes placeholder-shown so initial empty fields don't show validation. */
+input:invalid:not(:placeholder-shown), textarea:invalid:not(:placeholder-shown) {
+  border-color: #ef4444; /* red for invalid input */
+}
+input:valid:not(:placeholder-shown), textarea:valid:not(:placeholder-shown) {
+  border-color: #10b981; /* green for valid input */
+}
+
+/* checkbox group and relational selector (requirement #13 relational selector)
+   - Uses adjacent sibling selector to style label when checkbox is checked. */
+.checkbox-group { display: flex; gap: .6rem; align-items: center; }
+.checkbox-group input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary-color); }
+.checkbox-group input[type="checkbox"] + label {
+  display: inline-block;
+  margin-left: 0.25rem;
+  cursor: pointer;
+  transition: color .18s var(--ease), transform .18s var(--ease); /* user action pseudo-class styling is complemented */
+}
+/* When checkbox is checked, label style updates (adjacent sibling relational selector) */
+.checkbox-group input[type="checkbox"]:checked + label {
+  color: var(--primary-color);
+  transform: translateX(4px); /* subtle movement to show checked state (requirement #17 transform) */
+}
+
+/* submit button styling */
+.btn-submit {
+  margin-top: .9rem; cursor: pointer; border: none; font-size: 1rem; padding: .75rem 1rem;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); /* gradient button */
+  color: #fff; border-radius: 8px; transition: transform .18s var(--ease); /* transitions */
+}
+.btn-submit:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(37,99,235,0.18); }
+
+/* ============================================
+   11. Newsletter
+   - Full-width accented newsletter section with pulse background decoration.
+   - Demonstrates animation and pseudo-element usage.
+   ============================================ */
+.newsletter-section {
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 60%, var(--accent-2) 100%);
+  padding: 1.25rem;
+  border-radius: 12px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 8px 16px var(--shadow-color);
+  position: relative;
+  overflow: hidden;
+}
+/* Decorative radial pulse (animation) - uses pseudo-element (requirement #6 and #19) */
+.newsletter-section::before {
+  content: "";
+  position: absolute;
+  top: -50%; right: -50%; width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+  animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } } /* subtle pulse animation (requirement #19) */
+
+.newsletter-input-group { display: flex; gap: .8rem; max-width: 520px; margin: 0 auto 1rem; }
+.newsletter-input-group input[type="email"] { flex: 1; padding: .6rem .8rem; border-radius: 8px; border: 0; background: #fff; color: var(--text-dark); }
+.newsletter-input-group button { padding: .6rem .9rem; border-radius: 8px; border: none; background: rgba(255,255,255,0.12); color: #fff; }
+
+/* ============================================
+   12. Footer
+   - Simple centered footer using nav background color for contrast.
+   ============================================ */
+.footer {
+  background-color: var(--nav-bg); color: var(--nav-text); padding: 1.25rem; text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+.footer p { margin-bottom: .4rem; opacity: .9; }
+
+/* ============================================
+   13. Utilities & attribute selector examples (requirement #5)
+   - Small helper classes and examples of attribute selectors.
+   ============================================ */
+.text-center { text-align: center; }
+.mt-1 { margin-top: .5rem; }
+.mb-1 { margin-bottom: .75rem; }
+
+/* attribute selector examples:
+   - input[placeholder] targets inputs having placeholder attribute.
+   - input[required] styles required fields differently.
+   These demonstrate attribute selector usage (requirement #5). */
+input[placeholder], input[type="email"] { outline: none; }
+input[required] { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.01); } /* subtle inset to indicate required field */
+
+/* generated content for external links (pseudo-element with generated content)
+   - Adds a small ↗ symbol to links that open in a new tab (target="_blank").
+   - This helps users know the link opens externally (requirement #6). */
+a[target="_blank"]::after { content: " ↗"; font-size: .85rem; margin-left: .35rem; opacity: .6; }
+
+/* ============================================
+   14. Responsive (media queries requirement #C)
+   - Adjust layout for medium and small screens; mobile menu and stacked layouts.
+   ============================================ */
+@media (max-width: 968px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; } /* stack hero content */
+  .container-with-sidebar { grid-template-columns: 1fr; } /* stack main and sidebar */
+  .about-content { grid-template-columns: 1fr; }
+  .skills-content { grid-template-columns: 1fr; }
+  .contact-content { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .profile-image { width: 300px; height: 300px; margin: 0 auto; } /* responsive profile scaling */
+}
+@media (max-width: 768px) {
+  .hamburger { display: flex; } /* show hamburger on mobile */
+  /* Mobile nav menu: hidden by default; toggled via .active class (JS) */
+  .nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background-color: var(--nav-bg); flex-direction: column; padding: 1rem; box-shadow: 0 4px 6px var(--shadow-dark); }
+  .nav-menu.active { display: flex; } /* toggled open state */
+  .nav-link { padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .hero { padding: 3rem 1.5rem; min-height: auto; }
+  .hero-buttons { justify-content: center; }
+  .btn { width: 100%; text-align: center; } /* full width mobile buttons */
+  .profile-image { width: 250px; height: 250px; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-image { height: 200px; }
+  .blog-post { padding: 1rem; }
+  .newsletter-input-group { flex-direction: column; }
+  .form-container { padding: 1rem; }
+}
+
+/* ============================================
+   15. Print
+   - Print-specific rules hide interactive/navigation elements and set readable colors.
+   ============================================ */
+@media print {
+  .navbar, .footer, .hamburger, .btn { display: none; } /* hide interactive elements for print */
+  body { background-color: #fff; color: #000; } /* high contrast for print */
+  .page-title { page-break-after: avoid; }
+}
+
+/* Additional nav positioning for scroll-based visibility:
+   - nav is fixed so JavaScript can toggle the .hidden class to hide navbar on scroll.
+   - The transition creates a smooth slide-up/slide-down effect.
+   - Demonstrates specificity: 'nav' and '.navbar' both styled; more specific selectors later override less specific ones. (requirement #20) */
+nav {
+  position: fixed; /* Required for scroll-based visibility */
+  top: 0;
+  width: 100%;
+  transition: top 0.3s;
+}
+
+/* Duplicate .navbar definition to switch to fixed positioning explicitly.
+   - This block shows awareness of specificity/order: later rules override earlier ones. (requirement #20) */
+.navbar {
+  background-color: var(--nav-bg);
+  color: var(--nav-text);
+  position: fixed; /* fixed for smooth hide/unhide with JS */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: transform 0.3s ease-in-out, background-color 0.3s ease;
+}
+
+/* Hidden state: add .hidden to .navbar via JS to slide it off-screen.
+   Example JS: document.querySelector('.navbar').classList.add('hidden'); */
+.navbar.hidden {
+  transform: translateY(-100%); /* slides nav up (transform requirement #17) */
+}

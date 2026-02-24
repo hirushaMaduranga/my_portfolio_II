@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects &amp; Blog - Hirusha Maduranga</title>
+  <meta name="description" content="Explore my blockchain and IoT projects, and read about my development journey" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="index.html">Portfolio</a>
+        </div>
+        <div class="nav-menu" role="menubar">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="projects.html" class="nav-link active" aria-current="page">Projects</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Removed role="main" because it's redundant -->
+  <main class="projects-page">
+    <div class="container">
+      <br />
+      <h1 class="page-title">My Projects</h1>
+
+      <div class="projects-grid" aria-live="polite">
+        <article class="project-card">
+          <div class="project-image">
+            <img src="images/image_1.png" alt="Personal Portfolio Website Screenshot" />
+            <div class="project-overlay">
+              <a href="#" class="project-link">View Project</a>
+            </div>
+          </div>
+          <div class="project-content">
+            <h2>Personal Portfolio Website</h2>
+            <p>
+              A responsive website built using HTML, CSS, and JavaScript to showcase your skills, projects, and contact details.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">Flexbox</span>
+              <span class="tech-tag">Media Queries</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="images/image_2.png" alt="Smart Health Monitor IoT Project" />
+            <div class="project-overlay">
+              <a href="#" class="project-link">View Project</a>
+            </div>
+          </div>
+          <div class="project-content">
+            <h2>Smart Health Monitor (IoT Project)</h2>
+            <p>
+              A basic system that collects health data (like heart rate or temperature) from sensors and displays it on a web dashboard.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">IoT concepts</span>
+              <span class="tech-tag">APIs</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">Data Visualization</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="images/image_4.png" alt="Blockchain Voting System Interface" />
+            <div class="project-overlay">
+              <a href="#" class="project-link">View Project</a>
+            </div>
+          </div>
+          <div class="project-content">
+            <h2>Blockchain Voting System (Mini Project)</h2>
+            <p>
+              A simple blockchain-based system where users can securely vote and the data is stored in a transparent way.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Blockchain basics</span>
+              <span class="tech-tag">Smart Contracts</span>
+              <span class="tech-tag">Solidity</span>
+              <span class="tech-tag">Web3.js</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="images/image_3.avif" alt="Student Management System Interface" />
+            <div class="project-overlay">
+              <a href="#" class="project-link">View Project</a>
+            </div>
+          </div>
+          <div class="project-content">
+            <h2>Student Management System</h2>
+            <p>
+              A small web app to register students, display profiles, and track marks or attendance.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">HTML forms</span>
+              <span class="tech-tag">JavaScript validation</span>
+              <span class="tech-tag">CRUD operations</span>
+              <span class="tech-tag">JSON or local storage</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- Blog Section -->
+  <section class="blog-section" aria-labelledby="blog-title">
+    <div class="container">
+      <!-- Changed to h2 to fix 'multiple h1' warning -->
+      <h2 id="blog-title" class="page-title">Blog Posts</h2>
+
+      <article class="blog-post" aria-labelledby="post1-title">
+        <header class="blog-header">
+          <h3 id="post1-title">My Journey in Frontend Development: Bringing Ideas to Life with Code</h3>
+          <div class="blog-meta">
+            <time datetime="2025-10-15">October 15, 2025</time>
+            <span class="blog-category">Frontend Development</span>
+          </div>
+        </header>
+        <div class="blog-content">
+          <p>
+            My journey into frontend development started with a simple goal — to create websites that look great and feel easy to use.
+            At first, I focused on HTML, CSS, and JavaScript, learning how small design changes can completely transform a user’s experience.
+          </p>
+          <p>
+            As I grew more confident, I started exploring frameworks like React and Tailwind CSS to make development faster and more organized.
+          </p>
+          <blockquote>
+            “Frontend development isn’t just about colors and layouts — it’s about creating experiences that people love to interact with.”
+          </blockquote>
+          <p>Today, I continue to improve my UI/UX design skills and experiment with new tools that make websites faster, more beautiful, and accessible to everyone.</p>
+        </div>
+        <footer class="blog-footer">
+          <p>Published by Hirusha Maduranga <time datetime="2025-10-15">October 15, 2025</time></p>
+        </footer>
+      </article>
+
+      <article class="blog-post" aria-labelledby="post2-title">
+        <header class="blog-header">
+          <h3 id="post2-title">Becoming a Fullstack Developer: Building Complete Solutions from Front to Back</h3>
+          <div class="blog-meta">
+            <time datetime="2025-10-22">October 22, 2025</time>
+            <span class="blog-category">Fullstack Development</span>
+          </div>
+        </header>
+        <div class="blog-content">
+          <p>
+            My passion for technology grew stronger when I realized how powerful fullstack development can be in solving real-world problems.
+          </p>
+          <p>
+            One of my favorite projects was developing a smart healthcare monitoring system that connects IoT devices with a blockchain-based backend.
+          </p>
+          <h4>Key Features I Worked On:</h4>
+          <ul>
+            <li>Responsive web dashboard for real-time health data</li>
+            <li>RESTful API for IoT device data integration</li>
+            <li>Blockchain-based health data storage using Algorand</li>
+            <li>Authentication and user management system</li>
+            <li>Cloud synchronization for cross-platform access</li>
+          </ul>
+          <blockquote>
+            “Fullstack development isn’t just about knowing both ends of a system — it’s about connecting them with purpose to build meaningful digital solutions.”
+          </blockquote>
+        </div>
+        <footer class="blog-footer">
+          <p>Published by Hirusha Maduranga on <time datetime="2025-10-22">October 22, 2025</time></p>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- Removed role="contentinfo" because it's redundant -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Hirusha Maduranga. All rights reserved.</p>
+      <p>Built with HTML5 &amp; CSS3</p>
+    </div>
+  </footer>
+</body>
+</html>

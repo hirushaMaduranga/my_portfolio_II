@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- (Building responsive design) Controls how the web page is displayed on different devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hirusha Maduranga - Software Engineer | Portfolio</title>
+  <meta name="description" content="Computer science student specializing in blockchain development, IoT healthcare systems, and smart contract programming" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header with navigation (semantic) -->
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="index.html">Portfolio</a>
+        </div>
+        <div class="nav-menu" role="menubar">
+          <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="projects.html" class="nav-link">Projects</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 id="hero-title" class="hero-title">
+          Hi, I'm <span class="highlight">Hirusha Maduranga</span>
+        </h1>
+        <h2 class="hero-subtitle">Computer Science Student | Fullstack Developer</h2>
+        <p class="hero-description">
+          I design and build both the front-end (what users see) and the back-end (how everything works behind the scenes)
+          of web applications. I work with technologies like HTML, CSS, JavaScript, and databases to create complete,
+          responsive, and user-friendly websites and apps.
+        </p>
+        <div class="hero-buttons">
+          <a href="projects.html" class="btn btn-primary">View My Work</a>
+          <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-image" aria-hidden="true">
+        <div class="profile-image">
+          <!-- URL-encoded filename to avoid issues with spaces on some servers -->
+          <img src="images/WhatsApp%20Image%202025-09-26%20at%2010.50.18_c2d07be4.jpg" alt="Profile picture of Hirusha Maduranga" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content with Sidebar -->
+  <main class="main-section">
+    <div class="container-with-sidebar">
+      <!-- Main Content -->
+      <article class="main-content">
+        <h2>Welcome to My Portfolio</h2>
+        <p>
+          I'm Hirusha Maduranga, a passionate Computer Science student and Fullstack Developer from the University of Westminster.
+          I love creating modern and responsive web applications that deliver great user experiences. My goal is to combine creativity
+          and technology to build useful and innovative digital solutions.
+        </p>
+        <p>
+          I’m especially interested in blockchain development, IoT healthcare systems, and smart web technologies. I enjoy exploring
+          how these technologies can be used together to solve real-world problems and make a positive impact on people’s lives.
+        </p>
+
+        <section class="featured-work" aria-labelledby="featured-work-title">
+          <h3 id="featured-work-title">Featured Projects</h3>
+          <p>
+            Check out my latest work in blockchain development and IoT systems. I've been working on Solana smart contracts, NFT minting
+            platforms, and healthcare monitoring devices that could transform elder care.
+          </p>
+          <a href="projects.html" class="btn btn-secondary">View All Projects</a>
+        </section>
+      </article>
+
+      <!-- Sidebar with Social Media -->
+      <aside class="sidebar" aria-label="Sidebar with social links and stats">
+        <h3>Connect With Me</h3>
+        <div class="social-links">
+          <a href="https://github.com/yourusername" target="_blank" class="social-link" rel="noopener noreferrer">
+            <span class="social-icon">📦</span><span>GitHub</span>
+          </a>
+          <a href="https://twitter.com/yourhandle" target="_blank" class="social-link" rel="noopener noreferrer">
+            <span class="social-icon">🐦</span><span>Twitter</span>
+          </a>
+          <a href="https://linkedin.com/in/yourprofile" target="_blank" class="social-link" rel="noopener noreferrer">
+            <span class="social-icon">💼</span><span>LinkedIn</span>
+          </a>
+          <a href="https://instagram.com/yourhandle" target="_blank" class="social-link" rel="noopener noreferrer">
+            <span class="social-icon">📷</span><span>Instagram</span>
+          </a>
+        </div>
+
+        <div class="sidebar-widget">
+          <h4>Latest Updates</h4>
+          <p>Currently working on a new Solana gaming platform with advanced smart contract features.</p>
+          <time datetime="2025-10-29">October 29, 2025</time>
+        </div>
+
+        <div class="sidebar-widget">
+          <h4>Quick Stats</h4>
+          <ul class="stats-list">
+            <li>20+ Projects Completed</li>
+            <li>5+ Blockchain Networks</li>
+            <li>3+ Years Experience</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Hirusha Maduranga. All rights reserved.</p>
+      <p>Built with HTML5 &amp; CSS3</p>
+    </div>
+  </footer>
+</body>
+</html>
